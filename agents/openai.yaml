@@ -1,0 +1,4 @@
+interface:
+  display_name: "Resume Interview Radar"
+  short_description: "Tailor mock interviews from resume and interview notes"
+  default_prompt: "Use my resume plus Xiaohongshu, Nowcoder, and other interview notes to build a personalized interviewer-style mock interview, including a collection plan, hotspot summary, and realistic follow-up questions."
