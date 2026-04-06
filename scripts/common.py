@@ -244,7 +244,7 @@ def extract_metrics(text: str) -> list[str]:
         r"\d+(?:\.\d+)?%",
         r"\d+(?:\.\d+)?\s*(?:ms|s|分钟|小时|天)",
         r"\d+(?:\.\d+)?\s*倍",
-        r"\d+(?:\.\d+)?\s*(?:万|亿|k|K|m|M|g|G)",
+        r"\d+(?:\.\d+)?\s*(?:万|亿|k|K|m|M|g|G)(?![A-Za-z])",
     ]
     hits = []
     for pattern in patterns:

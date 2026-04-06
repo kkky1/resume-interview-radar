@@ -24,6 +24,7 @@ python /path/to/resume-interview-radar/scripts/extract_resume_profile.py ./resum
 python /path/to/resume-interview-radar/scripts/plan_collection_queries.py ./work/resume-profile.json -o ./work/collection-plan.md --company 字节跳动 --role 后端
 python /path/to/resume-interview-radar/scripts/normalize_interview_corpus.py ./raw-interviews -o ./work/interview-corpus.json --company 字节跳动 --role 后端
 python /path/to/resume-interview-radar/scripts/build_interview_pack.py ./work/resume-profile.json ./work/interview-corpus.json -o ./work/mock-interview.md --company 字节跳动 --role 后端 --mode interviewer
+python /path/to/resume-interview-radar/scripts/run_interviewer_session.py ./work/resume-profile.json ./work/interview-corpus.json --company 字节跳动 --role 后端 --question-count 6 --session-output ./work/interview-session.json --report-output ./work/interview-report.md
 ```
 
 然后读取 `./work/mock-interview.md`，再人工补强成最终输出。
@@ -179,6 +180,15 @@ python /path/to/resume-interview-radar/scripts/build_interview_pack.py ./work/re
 - 红旗回答
 - 加压追问
 
+### Mode D: Live interviewer session
+
+适合真正的一问一答 mock。输出：
+- 用户可选题目数量
+- 连续提问
+- 每题作答记录
+- 整场严格评分
+- 会话 JSON 和 Markdown 报告
+
 ### Mode C: Gap report
 
 适合找短板。输出：
@@ -194,6 +204,13 @@ v2 比 v1 多了三个能力：
 - 归一化时生成 `question_bank`，把高频问题、轮次、题型聚合出来。
 - 出题器支持 `candidate`、`interviewer`、`gap-report` 三种模式。
 
+这次新增的“面试官版”能力：
+- 新增 `run_interviewer_session.py`
+- 用户可选题数
+- 终端里一问一答
+- 结束后给严格评分
+- 可输出 JSON transcript 和 Markdown report
+
 ## Guardrails
 
 - 不要声称抓到了付费、私有或登录后内容，除非用户明确提供。
@@ -208,5 +225,7 @@ v2 比 v1 多了三个能力：
 - `scripts/plan_collection_queries.py`: 根据简历生成 redbook / 公开搜索采集计划
 - `scripts/normalize_interview_corpus.py`: 把多平台面经整理成统一 JSON，并构建 `question_bank`
 - `scripts/build_interview_pack.py`: 结合画像和语料生成 interviewer-style 问题树
+- `scripts/run_interviewer_session.py`: 连续提问、收集回答并输出严格评分报告
 - `references/source-playbook.md`: 小红书 / 牛客 / 公开面经采集说明
 - `references/question-design.md`: 题型分配、追问模板、打分建议
+- `references/scoring-rubric.md`: 严格评分规则
